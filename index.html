@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genitourinary Dysfunction Quiz</title>
+    <style>
+        /* CSS for Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fcfcfc;
+        }
+        .question-block:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+        .question-text {
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .options label:hover {
+            background-color: #e9ecef;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+        }
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 25px;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+            display: none; /* Hidden initially */
+            background-color: #e7f0ff;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: normal;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        .correct {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .incorrect {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Child Genitourinary Dysfunction Quiz</h1>
+    <form id="quizForm">
+
+        <button type="submit" class="submit-btn">Submit Quiz and See Results</button>
+    </form>
+
+    <div id="results"></div>
+</div>
+
+<script>
+    // JavaScript for Quiz Logic
+
+    const quizQuestions = [
+        // --- Multiple Choice Questions (MCQ) ---
+        {
+            type: 'mcq',
+            question: "Which condition is defined as the presence of fluid in the scrotum between parietal and visceral layers and is the most common cause of painless scrotal swelling?",
+            options: ["Anorchism", "Cryptorchidism", "Hydrocele", "Hypospadias"],
+            answer: "Hydrocele"
+        },
+        {
+            type: 'mcq',
+            question: "What percentage of nephrotic syndrome cases in children are typically attributed to Minimal Change Nephrotic Syndrome (MCNS)?",
+            options: ["Less than 50%", "Approximately 65%", "Approximately 80%", "Over 95%"],
+            answer: "Approximately 80%"
+        },
+        {
+            type: 'mcq',
+            question: "In the immediate newborn period, how do the kidneys typically handle sodium excretion?",
+            options: ["Sodium excretion is increased.", "Sodium excretion is reduced.", "Sodium excretion is normal, similar to adults.", "Sodium is not excreted until 6 months of age."],
+            answer: "Sodium excretion is reduced."
+        },
+        {
+            type: 'mcq',
+            question: "Which of the following signs of urinary tract disorder is characteristic of the Childhood period (2 to 14 Years) but less common in infancy?",
+            options: ["Poor feeding", "Enuresis or incontinence", "Vomiting", "Fever"],
+            answer: "Enuresis or incontinence"
+        },
+        {
+            type: 'mcq',
+            question: "What is the most common uropathogen responsible for Urinary Tract Infections (UTIs) in children?",
+            options: ["Proteus mirabilis", "Pseudomonas aeruginosa", "Staphylococcus aureus", "Escherichia coli"],
+            answer: "Escherichia coli"
+        },
+        {
+            type: 'mcq',
+            question: "Nephrotic syndrome is defined by massive proteinuria, hypoalbuminemia, hyperlipidemia, and what other main clinical sign?",
+            options: ["Hypertension", "Hematuria", "Fever", "Edema"],
+            answer: "Edema"
+        },
+        {
+            type: 'mcq',
+            question: "Which condition is an anomaly where the urethral opening is abnormally placed on the underside of the penis?",
+            options: ["Epispadias", "Cryptorchidism", "Hypospadias", "Cystitis"],
+            answer: "Hypospadias"
+        },
+        {
+            type: 'mcq',
+            question: "The diagnostic evaluation for Nephrotic Syndrome typically reveals serum cholesterol levels as high as:",
+            options: ["50 to 100 mg/dl", "150 to 250 mg/dl", "450 to 1500 mg/dl", "2000 to 3000 mg/dl"],
+            answer: "450 to 1500 mg/dl"
+        },
+        {
+            type: 'mcq',
+            question: "Upper urinary tract (kidney) infections may lead to which of the following complications?",
+            options: ["Lower gastrointestinal bleeding", "Renal scarring, hypertension, and renal disease", "Acute vision impairment", "Increased bone density"],
+            answer: "Renal scarring, hypertension, and renal disease"
+        },
+        {
+            type: 'mcq',
+            question: "What is the steroid of choice for Corticosteroid Therapy in the management of nephrotic syndrome?",
+            options: ["Dexamethasone", "Hydrocortisone", "Prednisone", "Budesonide"],
+            answer: "Prednisone"
+        },
+        {
+            type: 'mcq',
+            question: "For a child with nephrotic syndrome, which dietary recommendation is generally encouraged?",
+            options: ["High sodium, high protein, low fat diet", "High potassium, low-fat, low sodium diet with moderate amounts of protein", "Low potassium, high sodium, low-fat diet", "Fluid restriction only"],
+            answer: "High potassium, low-fat, low sodium diet with moderate amounts of protein"
+        },
+        {
+            type: 'mcq',
+            question: "Which age group is specifically mentioned as having the highest risk for Urinary Tract Infection (UTI)?",
+            options: ["Uncircumcised boys < 3 months, girls < 12 months", "Circumcised boys < 3 months, girls > 12 months", "All children aged 2-5 years", "Adolescent girls"],
+            answer: "Uncircumcised boys < 3 months, girls < 12 months"
+        },
+        {
+            type: 'mcq',
+            question: "In the neonatal period (Birth to 1 Month), which symptom is listed as a sign of urinary tract disorders?",
+            options: ["Enuresis", "Swelling of face", "Spontaneous pneumothorax", "Abdominal or back pain"],
+            answer: "Spontaneous pneumothorax"
+        },
+        {
+            type: 'mcq',
+            question: "Which complication is a child with nephrotic syndrome more susceptible to?",
+            options: ["Severe allergic reactions", "Cellulitis, pneumonia, peritonitis, sepsis", "Acute liver failure", "Hypercalcemia"],
+            answer: "Cellulitis, pneumonia, peritonitis, sepsis"
+        },
+        {
+            type: 'mcq',
+            question: "What distinguishes Urosepsis from a typical febrile UTI?",
+            options: ["Urosepsis only affects the lower urinary tract.", "Urosepsis presents without systemic signs.", "Blood culture reveals the presence of a urinary pathogen in Urosepsis.", "Urosepsis only occurs in infants."],
+            answer: "Blood culture reveals the presence of a urinary pathogen in Urosepsis."
+        },
+        {
+            type: 'mcq',
+            question: "When does the development of the kidney typically reach adult values for glomerular filtration and absorption?",
+            options: ["At birth", "Between 1 and 2 years of age", "At 5 years of age", "In puberty"],
+            answer: "Between 1 and 2 years of age"
+        },
+        
+        // --- True/False Questions (T/F) ---
+        {
+            type: 'tf',
+            question: "Pyelonephritis is inflammation of the upper urinary tract and kidneys.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "Cryptorchidism is defined as the complete absence of a testes.",
+            answer: "False" // Correct answer is Anorchism
+        },
+        {
+            type: 'tf',
+            question: "Bacteriuria is the presence of white blood cells in the urine.",
+            answer: "False" // Correct answer is Pyuria
+        },
+        {
+            type: 'tf',
+            question: "Glomerular filtration is relatively high in the infant compared to adult values.",
+            answer: "False" // Glomerular filtration is relatively low
+        },
+        {
+            type: 'tf',
+            question: "In childhood (2 to 14 Years), pallor and fatigue are listed as signs and symptoms of urinary tract disorders.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "Secondary Nephrotic Syndrome is never caused by toxicity to drugs.",
+            answer: "False" // Can be a result of drug toxicity
+        },
+        {
+            type: 'tf',
+            question: "A child with nephrotic syndrome does not appear seriously ill despite being irritable and easily fatigued.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "The key to distinguishing true UTI from asymptomatic bacteriuria is the presence of pyuria.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "Congenital Nephrotic Syndrome often results in death in the first year or two of life if the infant does not receive dialysis or a successful kidney transplant.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "Epispadias is characterized by the failure of urethral canalization.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "An important nursing management action for a child with nephrotic syndrome is to encourage a salt restricted diet only during the edema phase.",
+            answer: "False" // Salt restricted diet is therapeutic management, not just nursing care. Salt and fluids are restricted during the edema phase.
+        },
+        {
+            type: 'tf',
+            question: "Infants and young boys with UTI may develop obstructive-like symptoms such as dribbling of urine.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "An isotonic saline infusion in the immediate newborn period may produce edema due to impaired ability to eliminate excess sodium.",
+            answer: "True"
+        },
+        {
+            type: 'tf',
+            question: "Uncircumcised boys have a lower prevalence of UTI compared to girls.",
+            answer: "False" // Girls have a higher prevalence than circumcised boys, but uncircumcised boys have the highest rates.
+        }
+    ];
+
+    const quizForm = document.getElementById('quizForm');
+    const resultsDiv = document.getElementById('results');
+
+    // Function to render the questions
+    function renderQuiz() {
+        const formContent = quizQuestions.map((q, index) => {
+            const qNum = index + 1;
+            let optionsHtml = '';
+            const name = `question${qNum}`;
+
+            if (q.type === 'mcq') {
+                optionsHtml = q.options.map(option => `
+                    <label>
+                        <input type="radio" name="${name}" value="${option}" required>
+                        ${option}
+                    </label>
+                `).join('');
+            } else if (q.type === 'tf') {
+                optionsHtml = `
+                    <label>
+                        <input type="radio" name="${name}" value="True" required>
+                        True
+                    </label>
+                    <label>
+                        <input type="radio" name="${name}" value="False" required>
+                        False
+                    </label>
+                `;
+            }
+
+            return `
+                <div class="question-block" id="q${qNum}">
+                    <p class="question-text">${qNum}. ${q.question}</p>
+                    <div class="options">${optionsHtml}</div>
+                    <div class="feedback" id="feedback${qNum}"></div>
+                </div>
+            `;
+        }).join('');
+
+        // Insert questions before the submit button
+        quizForm.insertAdjacentHTML('afterbegin', formContent);
+    }
+
+    // Function to handle submission
+    function handleSubmit(event) {
+        event.preventDefault();
+        let score = 0;
+        const totalQuestions = quizQuestions.length;
+
+        quizQuestions.forEach((q, index) => {
+            const qNum = index + 1;
+            const name = `question${qNum}`;
+            const selectedOption = document.querySelector(`input[name="${name}"]:checked`);
+            const feedbackDiv = document.getElementById(`feedback${qNum}`);
+            const questionBlock = document.getElementById(`q${qNum}`);
+            
+            feedbackDiv.textContent = '';
+            feedbackDiv.className = 'feedback';
+            questionBlock.style.borderColor = '#ddd';
+
+            if (selectedOption) {
+                const userAnswer = selectedOption.value;
+                const correctAnswer = q.answer;
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = `✅ Correct! The answer is: ${correctAnswer}.`;
+                    feedbackDiv.classList.add('correct');
+                    questionBlock.style.borderColor = '#28a745';
+                } else {
+                    feedbackDiv.textContent = `❌ Incorrect. The correct answer is: ${correctAnswer}.`;
+                    feedbackDiv.classList.add('incorrect');
+                    questionBlock.style.borderColor = '#dc3545';
+                }
+            } else {
+                // Handle unanswered questions (optional visual change)
+                feedbackDiv.textContent = `⚠️ Unanswered. The correct answer is: ${q.answer}.`;
+                feedbackDiv.classList.add('incorrect');
+                questionBlock.style.borderColor = '#ffc107';
+            }
+        });
+
+        // Display results
+        const percentage = ((score / totalQuestions) * 100).toFixed(1);
+        resultsDiv.innerHTML = `
+            <h2>Quiz Results</h2>
+            <p>You scored **${score}** out of **${totalQuestions}**.</p>
+            <p>Your Percentage: **${percentage}%**</p>
+        `;
+        resultsDiv.style.display = 'block';
+
+        // Scroll to results
+        resultsDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize the quiz
+    renderQuiz();
+    quizForm.addEventListener('submit', handleSubmit);
+</script>
+
+</body>
+</html>
